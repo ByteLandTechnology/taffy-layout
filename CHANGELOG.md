@@ -1,3 +1,10 @@
+## [4.1.1](https://github.com/ByteLandTechnology/taffy-layout/compare/v4.1.0...v4.1.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+- return Result errors instead of calling throw_str ([#2](https://github.com/ByteLandTechnology/taffy-layout/issues/2)) ([bcc6f72](https://github.com/ByteLandTechnology/taffy-layout/commit/bcc6f72bb90bc97eae1caa87d956f56385d95000))
+- **style:** validate lineNames length in grid repeat ([#3](https://github.com/ByteLandTechnology/taffy-layout/issues/3)) ([2251b10](https://github.com/ByteLandTechnology/taffy-layout/commit/2251b108bb3264fbf8d5227e97c7590c30b0758d))
+
 ## [4.1.0](https://github.com/ByteLandTechnology/taffy-layout/compare/v4.0.0...v4.1.0) (2026-12-01)
 
 ### ✨ Features
