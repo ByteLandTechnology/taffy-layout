@@ -174,7 +174,7 @@ impl JsLayout {
     /// @returns - The content width in pixels
     #[wasm_bindgen(getter, js_name = contentWidth)]
     pub fn content_width(&self) -> f32 {
-        self.inner.scrollable_overflow_rect.right
+        self.inner.scrollable_overflow_rect.right()
     }
 
     /// Gets the vertical content extent from the scroll origin
@@ -186,7 +186,7 @@ impl JsLayout {
     /// @returns - The content height in pixels
     #[wasm_bindgen(getter, js_name = contentHeight)]
     pub fn content_height(&self) -> f32 {
-        self.inner.scrollable_overflow_rect.bottom
+        self.inner.scrollable_overflow_rect.bottom()
     }
 
     // =========================================================================
