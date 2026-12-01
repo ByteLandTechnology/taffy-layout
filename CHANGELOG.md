@@ -1,3 +1,9 @@
+## [4.1.0](https://github.com/ByteLandTechnology/taffy-layout/compare/v4.0.0...v4.1.0) (2026-12-01)
+
+### ✨ Features
+
+- update Taffy to 0.16.1 ([0336f50](https://github.com/ByteLandTechnology/taffy-layout/commit/0336f50c5ba86edc15909b22824c034955d7d3ec))
+
 ## [4.0.0](https://github.com/ByteLandTechnology/taffy-layout/compare/v3.0.0...v4.0.0) (2026-10-29)
 
 ### ⚠ BREAKING CHANGES
