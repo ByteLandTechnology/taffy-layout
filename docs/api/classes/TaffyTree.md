@@ -313,6 +313,59 @@ tree.free();
 
 ---
 
+### detailedGridLanesInfo()
+
+```ts
+detailedGridLanesInfo(node):
+  | DetailedGridLanesInfo
+  | null;
+```
+
+Gets detailed layout information for grid lanes layouts
+
+#### Parameters
+
+| Parameter | Type     | Description |
+| --------- | -------- | ----------- |
+| `node`    | `bigint` | The node ID |
+
+#### Returns
+
+\| [`DetailedGridLanesInfo`](../type-aliases/DetailedGridLanesInfo.md)
+\| `null`
+
+- An object containing the axis that has tracks, the last stored tracks,
+  and the lane placement of each in-flow item, or `null` if the last stored details
+  are not for a grid lanes layout. As with `detailedLayoutInfo()`, stored details can
+  remain after changing display mode or removing children.
+
+#### Note
+
+This method is only available when the `detailed_layout_info`
+feature is enabled.
+
+#### Remarks
+
+The node ID must identify a live node in this tree.
+
+#### Example
+
+```typescript
+const tree = new TaffyTree();
+const item = tree.newLeaf(new Style({ height: 40 }));
+const lanes = tree.newWithChildren(
+  new Style({
+    display: Display.GridLanes,
+    gridTemplateColumns: [{ min: 50, max: 50 }],
+  }),
+  [item],
+);
+tree.computeLayout(lanes, { width: 100, height: 100 });
+console.log(tree.detailedGridLanesInfo(lanes)?.tracks.sizes); // [50]
+```
+
+---
+
 ### detailedLayoutInfo()
 
 ```ts
@@ -335,7 +388,8 @@ Gets detailed layout information for grid layouts
   or `null` if no grid details have been stored. A childless grid uses leaf
   layout and does not produce grid details. Previously stored details can
   remain after changing display mode or removing children, so read this
-  after computing a current grid container with children.
+  after computing a current grid container with children. Grid lanes containers
+  return `null`; use `detailedGridLanesInfo()` for them.
 
 #### Note
 

@@ -9,7 +9,7 @@ sidebar_position: 1
 
 ## 主な役割
 
-- **レイアウトモードと配置**: `display` で Flexbox、Grid、Block、FlowRoot を選び、`position` で `Static`（デフォルト）、`Relative`、`Absolute`、`Fixed`、`Sticky` を指定します。包含ブロックと sticky オフセットの規則は[配置](../styling/position.md)を参照してください。
+- **レイアウトモードと配置**: `display` で Flexbox、Grid、Grid Lanes、Block、FlowRoot を選び、`position` で `Static`（デフォルト）、`Relative`、`Absolute`、`Fixed`、`Sticky` を指定します。包含ブロックと sticky オフセットの規則は[配置](../styling/position.md)を参照してください。
 - **寸法**: 幅、高さ、アスペクト比、および最小/最大制約を定義します。
 - **間隔**: マージン、パディング、ボーダー、およびギャップ（gap）を制御します。
 - **整列**: メイン軸およびクロス軸に沿って子ノードをどのように整列させるかを指定します。

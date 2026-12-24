@@ -60,6 +60,8 @@ type StyleProperty =
   | "scrollbarWidth"
   | "textAlign"
   | "gridAutoFlow"
+  | "gridLanesDirection"
+  | "fitTolerance"
   | "gridRow"
   | "gridRowStart"
   | "gridRowEnd"

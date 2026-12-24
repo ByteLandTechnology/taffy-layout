@@ -9,7 +9,7 @@ sidebar_position: 1
 
 ## 关键职责
 
-- **布局模式与定位**：`display` 选择 Flexbox、Grid、Block 或 FlowRoot 布局算法；`position` 独立选择 `Static`（默认）、`Relative`、`Absolute`、`Fixed` 或 `Sticky`。包含块与 sticky 偏移规则见[定位](../styling/position.md)。
+- **布局模式与定位**：`display` 选择 Flexbox、Grid、Grid Lanes、Block 或 FlowRoot 布局算法；`position` 独立选择 `Static`（默认）、`Relative`、`Absolute`、`Fixed` 或 `Sticky`。包含块与 sticky 偏移规则见[定位](../styling/position.md)。
 - **尺寸**：定义宽度、高度、宽高比以及最小/最大限制。
 - **间距**：控制外边距、内边距、边框和间距 (gap)。
 - **对齐**：指定子节点如何沿主轴和交叉轴对齐。

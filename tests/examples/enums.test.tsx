@@ -16,6 +16,7 @@ import init, {
   FlexWrap,
   BoxSizing,
   GridAutoFlow,
+  GridLanesDirection,
   Overflow,
   AlignSelf,
   TextAlign,
@@ -30,6 +31,9 @@ import init, {
   DetailedGridInfo,
   DetailedGridTracksInfo,
   DetailedGridItemsInfo,
+  DetailedGridLanesInfo,
+  DetailedGridLanesItemInfo,
+  FitTolerance,
   TrackSizingFunction,
   MinTrackSizingFunction,
   MaxTrackSizingFunction,
@@ -57,6 +61,7 @@ test("enums example 1", async () => {
   const style = new Style();
   style.display = Display.Flex; // Enable flexbox layout
   style.display = Display.Grid; // Enable grid layout
+  style.display = Display.GridLanes; // Enable grid lanes (masonry) layout
   style.display = Display.None; // Hide element from layout
 });
 
@@ -124,4 +129,11 @@ test("enums example 12", async () => {
   style.gridAutoFlow = GridAutoFlow.Row; // Fill rows first
   style.gridAutoFlow = GridAutoFlow.Column; // Fill columns first
   style.gridAutoFlow = GridAutoFlow.RowDense; // Fill rows, pack densely
+});
+
+test("enums example 13", async () => {
+  const style = new Style();
+  style.display = Display.GridLanes;
+  style.gridLanesDirection = GridLanesDirection.Column; // Column tracks, items stack vertically
+  style.gridLanesDirection = GridLanesDirection.Row; // Row tracks, items stack horizontally
 });
