@@ -13,14 +13,14 @@ Taffy's styling API is modeled after CSS. Below are the main property groups; th
 
 Core properties that define how a node behaves.
 
-| Property                                                   | Description                                                       |
-| :--------------------------------------------------------- | :---------------------------------------------------------------- |
-| **[`display`](./display.md)**                              | `Flex` (default), `Grid`, `Block`, `FlowRoot`, or `None`.         |
-| **[`direction`](./display.md#writing-direction)**          | `Ltr` (default) or `Rtl` logical layout direction.                |
-| **[`float` / `clear`](./display.md#floats-and-clearance)** | Float placement and clearance in block layout.                    |
-| **[`position`](./position.md)**                            | `Static` (default), `Relative`, `Absolute`, `Fixed`, or `Sticky`. |
-| **[`overflow`](./overflow.md)**                            | `Visible`, `Clip`, `Hidden`, or `Scroll`.                         |
-| **[`inset`](./inset.md)**                                  | `top`, `bottom`, `left`, `right` for positioning.                 |
+| Property                                                   | Description                                                            |
+| :--------------------------------------------------------- | :--------------------------------------------------------------------- |
+| **[`display`](./display.md)**                              | `Flex` (default), `Grid`, `GridLanes`, `Block`, `FlowRoot`, or `None`. |
+| **[`direction`](./display.md#writing-direction)**          | `Ltr` (default) or `Rtl` logical layout direction.                     |
+| **[`float` / `clear`](./display.md#floats-and-clearance)** | Float placement and clearance in block layout.                         |
+| **[`position`](./position.md)**                            | `Static` (default), `Relative`, `Absolute`, `Fixed`, or `Sticky`.      |
+| **[`overflow`](./overflow.md)**                            | `Visible`, `Clip`, `Hidden`, or `Scroll`.                              |
+| **[`inset`](./inset.md)**                                  | `top`, `bottom`, `left`, `right` for positioning.                      |
 
 ## Sizing & Spacing
 
@@ -63,3 +63,4 @@ Properties for 2D layouts.
 | **[`gridColumn`](./grid-column.md)**                                                               | Place items in columns.                |
 | **[`gridRow`](./grid-row.md)**                                                                     | Place items in rows.                   |
 | **[`gridAutoFlow`](./grid-auto-flow.md)**                                                          | Auto-placement algorithm.              |
+| **[`gridLanesDirection` / `fitTolerance`](./grid-lanes.md)**                                       | Masonry layout and its placement.      |

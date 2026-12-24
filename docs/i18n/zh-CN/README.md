@@ -10,7 +10,7 @@
 ## 特性
 
 - **🚀 高性能**：WebAssembly 驱动的布局计算
-- **📦 布局算法**：支持 Flexbox、CSS Grid、Block 与 FlowRoot
+- **📦 布局算法**：支持 Flexbox、CSS Grid、Grid Lanes（瀑布流）、Block 与 FlowRoot
 - **🔧 自定义测量**：支持自定义文本/内容测量回调
 - **📝 TypeScript 友好**：完整类型定义
 - **🌳 基于树的 API**：适合复杂场景的高效树结构

@@ -120,10 +120,11 @@ import init, {
     Style,
     // Add all other exports that might be needed
     Display, Direction, Float, Clear, FlexDirection, AlignItems, AlignContent, JustifyContent,
-    Position, FlexWrap, BoxSizing, GridAutoFlow, Overflow, AlignSelf, 
+    Position, FlexWrap, BoxSizing, GridAutoFlow, GridLanesDirection, Overflow, AlignSelf, 
     TextAlign, Dimension, AvailableSpace, Size, GridPlacement, Rect, 
     LengthPercentage, LengthPercentageAuto,
     DetailedLayoutInfo, DetailedGridInfo, DetailedGridTracksInfo, DetailedGridItemsInfo,
+    DetailedGridLanesInfo, DetailedGridLanesItemInfo, FitTolerance,
     TrackSizingFunction, MinTrackSizingFunction, MaxTrackSizingFunction,
     GridTemplateArea, GridTemplateComponent, GridTemplateRepetition, RepetitionCount,
     StyleProperty, StylePropertyValues, LayoutProperty, Line,

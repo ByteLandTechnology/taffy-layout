@@ -316,6 +316,18 @@ describe("Block Layout Computation", () => {
     childStyle.free();
   });
 
+  it("aspect ratio: does not override two explicit dimensions", () => {
+    const tree = new TaffyTree();
+    const style = new Style({ width: 100, height: 20, aspectRatio: 2 });
+    const node = tree.newLeaf(style);
+    tree.computeLayout(node, { width: 500, height: 500 });
+    const layout = tree.getLayout(node);
+    expect([layout.width, layout.height]).toEqual([100, 20]);
+    layout.free();
+    style.free();
+    tree.free();
+  });
+
   it("validates Block layout with itemIsReplaced", () => {
     const tree = new TaffyTree();
 

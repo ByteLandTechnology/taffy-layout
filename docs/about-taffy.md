@@ -15,7 +15,7 @@ Taffy is written in Rust and compiled to WebAssembly, giving it performance char
 
 ### CSS Layout Algorithms
 
-Taffy Layout exposes Flexbox, Grid, and Block layout, including floats, writing direction, and safe alignment. The [Styling Guide](./styling/index.md) and [API Reference](./api/index.md) describe the properties and values available through the JavaScript binding.
+Taffy Layout exposes Flexbox, Grid, Grid Lanes, and Block layout, including floats, writing direction, and safe alignment. The [Styling Guide](./styling/index.md) and [API Reference](./api/index.md) describe the properties and values available through the JavaScript binding.
 
 ### Tree-Based API
 

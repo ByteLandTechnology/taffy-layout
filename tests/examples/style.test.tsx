@@ -16,6 +16,7 @@ import init, {
   FlexWrap,
   BoxSizing,
   GridAutoFlow,
+  GridLanesDirection,
   Overflow,
   AlignSelf,
   TextAlign,
@@ -30,6 +31,9 @@ import init, {
   DetailedGridInfo,
   DetailedGridTracksInfo,
   DetailedGridItemsInfo,
+  DetailedGridLanesInfo,
+  DetailedGridLanesItemInfo,
+  FitTolerance,
   TrackSizingFunction,
   MinTrackSizingFunction,
   MaxTrackSizingFunction,
@@ -435,6 +439,20 @@ test("style example 57", async () => {
 
 test("style example 58", async () => {
   const style = new Style();
+  style.display = Display.GridLanes;
+  style.gridLanesDirection = GridLanesDirection.Column;
+});
+
+test("style example 59", async () => {
+  const style = new Style();
+  style.display = Display.GridLanes;
+  style.fitTolerance = 16;
+  style.fitTolerance = "5%";
+  style.fitTolerance = "infinite";
+});
+
+test("style example 60", async () => {
+  const style = new Style();
   style.display = Display.Grid;
   // CSS: grid-row: 1 / 3
   style.gridRow = { start: 1, end: 3 };
@@ -442,7 +460,7 @@ test("style example 58", async () => {
   style.gridRow = { start: 2, end: { span: 2 } };
 });
 
-test("style example 59", async () => {
+test("style example 61", async () => {
   const style = new Style();
   style.display = Display.Grid;
   // CSS: grid-column: 1 / 4
@@ -451,7 +469,7 @@ test("style example 59", async () => {
   style.gridColumn = { start: "auto", end: { span: 3 } };
 });
 
-test("style example 60", async () => {
+test("style example 62", async () => {
   const style = new Style();
   style.display = Display.Grid;
   style.gridRowStart = 1;
@@ -459,7 +477,7 @@ test("style example 60", async () => {
   style.gridRowStart = { span: 2 };
 });
 
-test("style example 61", async () => {
+test("style example 63", async () => {
   const style = new Style();
   style.display = Display.Grid;
   style.gridRowEnd = 3;
@@ -467,7 +485,7 @@ test("style example 61", async () => {
   style.gridRowEnd = { span: 2 };
 });
 
-test("style example 62", async () => {
+test("style example 64", async () => {
   const style = new Style();
   style.display = Display.Grid;
   style.gridColumnStart = 1;
@@ -475,7 +493,7 @@ test("style example 62", async () => {
   style.gridColumnStart = { span: 2 };
 });
 
-test("style example 63", async () => {
+test("style example 65", async () => {
   const style = new Style();
   style.display = Display.Grid;
   style.gridColumnEnd = 4;
@@ -483,7 +501,7 @@ test("style example 63", async () => {
   style.gridColumnEnd = { span: 3 };
 });
 
-test("style example 64", async () => {
+test("style example 66", async () => {
   const style = new Style();
   style.display = Display.Grid;
   style.gridTemplateColumns = [
@@ -493,13 +511,13 @@ test("style example 64", async () => {
   ];
 });
 
-test("style example 65", async () => {
+test("style example 67", async () => {
   const style = new Style();
   style.display = Display.Grid;
   style.gridAutoRows = [{ min: "auto", max: "auto" }];
 });
 
-test("style example 66", async () => {
+test("style example 68", async () => {
   const style = new Style();
   style.display = Display.Grid;
   style.gridTemplateAreas = [
@@ -508,7 +526,7 @@ test("style example 66", async () => {
   ];
 });
 
-test("style example 67", async () => {
+test("style example 69", async () => {
   const style = new Style();
   style.gridTemplateRowNames = [
     ["header-start"],
@@ -517,7 +535,7 @@ test("style example 67", async () => {
   ];
 });
 
-test("style example 68", async () => {
+test("style example 70", async () => {
   const style = new Style();
   style.gridTemplateColumnNames = [
     ["sidebar-start"],
@@ -526,7 +544,7 @@ test("style example 68", async () => {
   ];
 });
 
-test("style example 69", async () => {
+test("style example 71", async () => {
   const style = new Style();
   style.display = Display.Flex;
   style.size = { width: 100, height: "50%" };
@@ -541,7 +559,7 @@ test("style example 69", async () => {
   const [display, width, margin] = style.get("display", "width", "marginLeft");
 });
 
-test("style example 70", async () => {
+test("style example 72", async () => {
   const style = new Style();
 
   // Set multiple properties at once
