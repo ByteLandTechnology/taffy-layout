@@ -1,3 +1,9 @@
+## [4.2.0](https://github.com/ByteLandTechnology/taffy-layout/compare/v4.1.1...v4.2.0) (2026-12-30)
+
+### ✨ Features
+
+- update Taffy to 0.17.0 with grid lanes layout ([#5](https://github.com/ByteLandTechnology/taffy-layout/issues/5)) ([c2e966f](https://github.com/ByteLandTechnology/taffy-layout/commit/c2e966fc210e53dfee584119c827648e77570bf8))
+
 ## [4.1.1](https://github.com/ByteLandTechnology/taffy-layout/compare/v4.1.0...v4.1.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
