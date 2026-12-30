@@ -255,6 +255,21 @@ export type Dimension = number | `${number}%` | "auto";
 export type LengthPercentage = number | `${number}%`;
 
 /**
+ * Tie threshold for grid lanes auto-placement.
+ *
+ * A length in pixels, a percentage of the container's content box size in the axis
+ * that has tracks, or `"infinite"` to place items strictly in order.
+ *
+ * @example
+ * ```typescript
+ * import { Display, Style } from "taffy-layout";
+ *
+ * const style = new Style({ display: Display.GridLanes, fitTolerance: "infinite" });
+ * ```
+ */
+export type FitTolerance = LengthPercentage | "infinite";
+
+/**
  * Length, percentage, or auto value.
  *
  * Used for properties that support auto values, such as `margin` and `inset`.
@@ -476,6 +491,41 @@ export type DetailedGridItemsInfo = {
 };
 
 /**
+ * Detailed information about a grid lanes layout.
+ *
+ * Returned by `detailedGridLanesInfo()`. A grid lanes container has tracks in only
+ * one axis; the perpendicular stacking axis has no tracks or grid lines.
+ *
+ * @property gridAxis - The axis that has tracks
+ * @property tracks - Information about the tracks along `gridAxis`
+ * @property items - Lane placement of each in-flow item, in document order
+ */
+export type DetailedGridLanesInfo = {
+  /** The axis that has tracks: "horizontal" for column lanes, "vertical" for row lanes */
+  gridAxis: "horizontal" | "vertical";
+  /** Information about the tracks along gridAxis */
+  tracks: DetailedGridTracksInfo;
+  /** Lane placement of each in-flow item, in document order */
+  items: DetailedGridLanesItemInfo[];
+};
+
+/**
+ * Lane placement of a grid lanes item along the axis that has tracks.
+ *
+ * Line numbers are 1-indexed from the first generated line, including leading
+ * implicit tracks.
+ *
+ * @property start - Starting line number (1-indexed)
+ * @property end - Ending line number (exclusive)
+ */
+export type DetailedGridLanesItemInfo = {
+  /** Starting line (1-indexed) */
+  start: number;
+  /** Ending line (exclusive) */
+  end: number;
+};
+
+/**
  * Grid placement type for positioning grid items.
  *
  * Specifies how an item is placed on a grid track (row or column).
@@ -659,7 +709,7 @@ export type StyleProperty =
   // Block layout
   | "itemIsTable" | "itemIsReplaced" | "scrollbarWidth" | "textAlign"
   // Grid layout
-  | "gridAutoFlow"
+  | "gridAutoFlow" | "gridLanesDirection" | "fitTolerance"
   | "gridRow" | "gridRowStart" | "gridRowEnd"
   | "gridColumn" | "gridColumnStart" | "gridColumnEnd"
   | "gridTemplateRows" | "gridTemplateColumns"
@@ -770,6 +820,8 @@ export type StylePropertyValues = {
     K extends "itemIsTable" | "itemIsReplaced" ? boolean :
     K extends "textAlign" ? TextAlign :
     K extends "gridAutoFlow" ? GridAutoFlow :
+    K extends "gridLanesDirection" ? GridLanesDirection :
+    K extends "fitTolerance" ? FitTolerance :
     K extends "gridRow" | "gridColumn" ? Line<GridPlacement> :
     K extends "gridRowStart" | "gridRowEnd" | "gridColumnStart" | "gridColumnEnd" ? GridPlacement :
     K extends "gridTemplateRows" | "gridTemplateColumns" ? GridTemplateComponent[] :

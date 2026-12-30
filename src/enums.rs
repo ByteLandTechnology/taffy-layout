@@ -37,6 +37,7 @@ use wasm_bindgen::prelude::*;
 /// const style = new Style();
 /// style.display = Display.Flex;  // Enable flexbox layout
 /// style.display = Display.Grid;  // Enable grid layout
+/// style.display = Display.GridLanes;  // Enable grid lanes (masonry) layout
 /// style.display = Display.None;  // Hide element from layout
 /// ```
 #[wasm_bindgen(js_name = Display)]
@@ -52,6 +53,9 @@ pub enum JsDisplay {
     None = 3,
     /// Block layout that always establishes a new block formatting context
     FlowRoot = 4,
+    /// CSS Grid Level 3 Grid Lanes ("masonry") layout: tracks in one axis, with items
+    /// stacked along the other axis
+    GridLanes = 5,
 }
 
 impl From<JsDisplay> for taffy::style::Display {
@@ -62,6 +66,7 @@ impl From<JsDisplay> for taffy::style::Display {
             JsDisplay::Grid => taffy::style::Display::Grid,
             JsDisplay::None => taffy::style::Display::None,
             JsDisplay::FlowRoot => taffy::style::Display::FlowRoot,
+            JsDisplay::GridLanes => taffy::style::Display::GridLanes,
         }
     }
 }
@@ -74,6 +79,7 @@ impl From<taffy::style::Display> for JsDisplay {
             taffy::style::Display::Grid => JsDisplay::Grid,
             taffy::style::Display::None => JsDisplay::None,
             taffy::style::Display::FlowRoot => JsDisplay::FlowRoot,
+            taffy::style::Display::GridLanes => JsDisplay::GridLanes,
         }
     }
 }
@@ -960,6 +966,56 @@ impl From<taffy::style::GridAutoFlow> for JsGridAutoFlow {
     }
 }
 
+// =============================================================================
+// Grid Lanes Direction
+// =============================================================================
+
+/// Grid lanes direction enumeration
+///
+/// Controls which axis of a `Display.GridLanes` container has grid tracks. Items are
+/// stacked along the other axis. The upstream name and values are tentative while the
+/// CSS Grid Level 3 specification is still being written.
+///
+/// @example
+/// ```typescript
+/// import { Style, Display, GridLanesDirection } from 'taffy-layout';
+///
+/// const style = new Style();
+/// style.display = Display.GridLanes;
+/// style.gridLanesDirection = GridLanesDirection.Column;  // Column tracks, items stack vertically
+/// style.gridLanesDirection = GridLanesDirection.Row;     // Row tracks, items stack horizontally
+/// ```
+#[wasm_bindgen(js_name = GridLanesDirection)]
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum JsGridLanesDirection {
+    /// Row tracks if only `gridTemplateRows` is set, otherwise column tracks
+    Normal = 0,
+    /// Row tracks from `gridTemplateRows`; items stack along the inline axis
+    Row = 1,
+    /// Column tracks from `gridTemplateColumns`; items stack along the block axis
+    Column = 2,
+}
+
+impl From<JsGridLanesDirection> for taffy::style::GridLanesDirection {
+    fn from(val: JsGridLanesDirection) -> Self {
+        match val {
+            JsGridLanesDirection::Normal => taffy::style::GridLanesDirection::Normal,
+            JsGridLanesDirection::Row => taffy::style::GridLanesDirection::Row,
+            JsGridLanesDirection::Column => taffy::style::GridLanesDirection::Column,
+        }
+    }
+}
+
+impl From<taffy::style::GridLanesDirection> for JsGridLanesDirection {
+    fn from(val: taffy::style::GridLanesDirection) -> Self {
+        match val {
+            taffy::style::GridLanesDirection::Normal => JsGridLanesDirection::Normal,
+            taffy::style::GridLanesDirection::Row => JsGridLanesDirection::Row,
+            taffy::style::GridLanesDirection::Column => JsGridLanesDirection::Column,
+        }
+    }
+}
+
 pub(crate) trait CheckedJsEnum: Sized {
     fn from_repr(value: u8) -> Option<Self>;
 }
@@ -982,7 +1038,8 @@ impl_checked_js_enum!(JsDisplay {
     Flex,
     Grid,
     None,
-    FlowRoot
+    FlowRoot,
+    GridLanes
 });
 impl_checked_js_enum!(JsPosition {
     Relative,
@@ -1094,6 +1151,11 @@ impl_checked_js_enum!(JsTextAlign {
     LegacyLeft,
     LegacyRight,
     LegacyCenter
+});
+impl_checked_js_enum!(JsGridLanesDirection {
+    Normal,
+    Row,
+    Column
 });
 impl_checked_js_enum!(JsGridAutoFlow {
     Row,

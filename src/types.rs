@@ -39,7 +39,7 @@ use taffy::geometry::{Rect, Size};
 use taffy::style::{
     AvailableSpace, Dimension, ExpandedDimension, ExpandedLengthPercentage,
     ExpandedLengthPercentageAuto, ExpandedMaxTrackSizingFunction, ExpandedMinTrackSizingFunction,
-    LengthPercentage, LengthPercentageAuto,
+    FitTolerance, LengthPercentage, LengthPercentageAuto,
 };
 use wasm_bindgen::prelude::*;
 
@@ -138,6 +138,14 @@ extern "C" {
     /// Computed grid details, or null when no grid details are available
     #[wasm_bindgen(typescript_type = "DetailedLayoutInfo")]
     pub type JsDetailedLayoutInfo;
+
+    /// Computed grid lanes details, or null when none are available
+    #[wasm_bindgen(typescript_type = "DetailedGridLanesInfo | null")]
+    pub type JsDetailedGridLanesInfo;
+
+    /// Grid lanes tie threshold
+    #[wasm_bindgen(typescript_type = "FitTolerance")]
+    pub type JsFitTolerance;
 
     /// Non-repeated grid tracks (for auto-columns/rows)
     #[wasm_bindgen(typescript_type = "TrackSizingFunction[]")]
@@ -387,6 +395,66 @@ impl From<LengthPercentage> for LengthPercentageDto {
             ExpandedLengthPercentage::Length(value) => LengthPercentageDto::Length(value),
             ExpandedLengthPercentage::Percent(value) => LengthPercentageDto::Percent(value * 100.0),
         }
+    }
+}
+
+// =============================================================================
+// FitTolerance DTO
+// =============================================================================
+
+/// Data Transfer Object for the grid lanes tie threshold
+///
+/// Accepts everything [`LengthPercentageDto`] does, plus the `"infinite"` keyword,
+/// which Taffy represents as an infinite length.
+#[derive(Debug, Clone)]
+pub struct FitToleranceDto(LengthPercentageDto);
+
+impl Serialize for FitToleranceDto {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        match self.0 {
+            LengthPercentageDto::Length(f32::INFINITY) => serializer.serialize_str("infinite"),
+            _ => self.0.serialize(serializer),
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for FitToleranceDto {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        #[derive(Deserialize)]
+        #[serde(rename_all = "lowercase")]
+        enum Keyword {
+            Infinite,
+        }
+
+        #[derive(Deserialize)]
+        #[serde(untagged)]
+        enum Value {
+            Keyword(Keyword),
+            LengthPercentage(LengthPercentageDto),
+        }
+
+        Ok(Self(match Value::deserialize(deserializer)? {
+            Value::Keyword(Keyword::Infinite) => LengthPercentageDto::Length(f32::INFINITY),
+            Value::LengthPercentage(value) => value,
+        }))
+    }
+}
+
+impl From<FitToleranceDto> for FitTolerance {
+    fn from(v: FitToleranceDto) -> Self {
+        Self(v.0.into())
+    }
+}
+
+impl From<FitTolerance> for FitToleranceDto {
+    fn from(val: FitTolerance) -> Self {
+        Self(val.into_length_percentage().into())
     }
 }
 
@@ -876,6 +944,22 @@ pub struct DetailedGridItemsInfoDto {
     pub row_end: u16,
     pub column_start: u16,
     pub column_end: u16,
+}
+
+/// DTO for detailed grid lanes layout info
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DetailedGridLanesInfoDto {
+    pub grid_axis: &'static str,
+    pub tracks: DetailedGridTracksInfoDto,
+    pub items: Vec<DetailedGridLanesItemInfoDto>,
+}
+
+/// DTO for the lane placement of a grid lanes item
+#[derive(Serialize)]
+pub struct DetailedGridLanesItemInfoDto {
+    pub start: u16,
+    pub end: u16,
 }
 
 // =============================================================================

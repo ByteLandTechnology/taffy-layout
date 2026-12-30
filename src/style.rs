@@ -191,6 +191,7 @@ pub(crate) struct GridTemplateAreaCounts {
 /// - Margin, padding, border, and gap: `0`; inset: `"auto"`
 /// - `scrollbarWidth`: `0`; `itemIsTable` and `itemIsReplaced`: `false`
 /// - `textAlign`: `TextAlign.Auto`; `gridAutoFlow`: `GridAutoFlow.Row`
+/// - `gridLanesDirection`: `GridLanesDirection.Normal`; `fitTolerance`: `0`
 /// - Grid row/column placements: `"auto"`; track, area, and line-name arrays: `[]`
 /// - Grid template area row and column counts: `0`
 ///
@@ -1916,6 +1917,69 @@ impl JsStyle {
         self.inner.grid_auto_flow = val.into();
     }
 
+    /// Gets the grid lanes direction
+    ///
+    /// Determines which axis of a `Display.GridLanes` container has grid tracks.
+    ///
+    /// @returns - The current [`GridLanesDirection`](JsGridLanesDirection) value
+    ///
+    /// @defaultValue - `GridLanesDirection.Normal`
+    #[wasm_bindgen(getter, js_name = gridLanesDirection)]
+    pub fn grid_lanes_direction(&self) -> JsGridLanesDirection {
+        self.inner.grid_lanes_direction.into()
+    }
+
+    /// Sets the grid lanes direction
+    ///
+    /// @param val - The new grid lanes direction
+    ///
+    /// @example
+    /// ```typescript
+    /// const style = new Style();
+    /// style.display = Display.GridLanes;
+    /// style.gridLanesDirection = GridLanesDirection.Column;
+    /// ```
+    #[wasm_bindgen(setter, js_name = gridLanesDirection)]
+    pub fn set_grid_lanes_direction(&mut self, val: JsGridLanesDirection) {
+        self.inner.grid_lanes_direction = val.into();
+    }
+
+    /// Gets the fit-tolerance property
+    ///
+    /// Tracks of a `Display.GridLanes` container whose stacking positions are within this
+    /// distance of the shortest track are treated as tied during auto-placement.
+    ///
+    /// @returns - The current `FitTolerance`: a length, a percentage, or `"infinite"`
+    ///
+    /// @defaultValue - `0`
+    #[wasm_bindgen(getter, js_name = fitTolerance)]
+    pub fn fit_tolerance(&self) -> JsFitTolerance {
+        serialize(&FitToleranceDto::from(self.inner.fit_tolerance)).unchecked_into()
+    }
+
+    /// Sets the fit-tolerance property
+    ///
+    /// Percentages resolve against the container's content box size in the axis that has
+    /// tracks. `"infinite"` places items strictly in order. The CSS initial value `normal`
+    /// (`1em`) is not supported because Taffy has no font size; pass its length instead.
+    ///
+    /// @param val - The new tie threshold
+    ///
+    /// @example
+    /// ```typescript
+    /// const style = new Style();
+    /// style.display = Display.GridLanes;
+    /// style.fitTolerance = 16;
+    /// style.fitTolerance = "5%";
+    /// style.fitTolerance = "infinite";
+    /// ```
+    #[wasm_bindgen(setter, js_name = fitTolerance)]
+    pub fn set_fit_tolerance(&mut self, val: JsFitTolerance) {
+        if let Ok(d) = serde_wasm_bindgen::from_value::<FitToleranceDto>(val.into()) {
+            self.inner.fit_tolerance = d.into();
+        }
+    }
+
     /// Gets the grid-row property
     ///
     /// Defines which row in the grid the item should start and end at.
@@ -2682,6 +2746,10 @@ impl JsStyle {
 
             // Grid layout
             "gridAutoFlow" => JsValue::from(JsGridAutoFlow::from(self.inner.grid_auto_flow) as u8),
+            "gridLanesDirection" => {
+                JsValue::from(JsGridLanesDirection::from(self.inner.grid_lanes_direction) as u8)
+            }
+            "fitTolerance" => serialize(&FitToleranceDto::from(self.inner.fit_tolerance)),
 
             "gridRow" => {
                 let dto: LineGridPlacementDto = self.inner.grid_row.clone().into();
@@ -3217,6 +3285,16 @@ impl JsStyle {
             "gridAutoFlow" => {
                 if let Some(js_value) = checked_js_enum::<JsGridAutoFlow>(&value) {
                     self.inner.grid_auto_flow = js_value.into();
+                }
+            }
+            "gridLanesDirection" => {
+                if let Some(js_value) = checked_js_enum::<JsGridLanesDirection>(&value) {
+                    self.inner.grid_lanes_direction = js_value.into();
+                }
+            }
+            "fitTolerance" => {
+                if let Ok(d) = serde_wasm_bindgen::from_value::<FitToleranceDto>(value) {
+                    self.inner.fit_tolerance = d.into();
                 }
             }
 

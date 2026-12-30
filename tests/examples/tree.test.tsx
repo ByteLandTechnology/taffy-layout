@@ -16,6 +16,7 @@ import init, {
   FlexWrap,
   BoxSizing,
   GridAutoFlow,
+  GridLanesDirection,
   Overflow,
   AlignSelf,
   TextAlign,
@@ -30,6 +31,9 @@ import init, {
   DetailedGridInfo,
   DetailedGridTracksInfo,
   DetailedGridItemsInfo,
+  DetailedGridLanesInfo,
+  DetailedGridLanesItemInfo,
+  FitTolerance,
   TrackSizingFunction,
   MinTrackSizingFunction,
   MaxTrackSizingFunction,
@@ -335,6 +339,20 @@ test("tree example 30", async () => {
 
 test("tree example 31", async () => {
   const tree = new TaffyTree();
+  const item = tree.newLeaf(new Style({ height: 40 }));
+  const lanes = tree.newWithChildren(
+    new Style({
+      display: Display.GridLanes,
+      gridTemplateColumns: [{ min: 50, max: 50 }],
+    }),
+    [item],
+  );
+  tree.computeLayout(lanes, { width: 100, height: 100 });
+  console.log(tree.detailedGridLanesInfo(lanes)?.tracks.sizes); // [50]
+});
+
+test("tree example 32", async () => {
+  const tree = new TaffyTree();
   const content = { text: "Original text" };
   const style = new Style();
   const nodeId = tree.newLeafWithContext(style, content);
@@ -363,7 +381,7 @@ test("tree example 31", async () => {
   tree.free();
 });
 
-test("tree example 32", async () => {
+test("tree example 33", async () => {
   const tree = new TaffyTree();
   const rootId = tree.newLeaf(new Style());
   const nodeId = rootId;
@@ -374,7 +392,7 @@ test("tree example 32", async () => {
   }
 });
 
-test("tree example 33", async () => {
+test("tree example 34", async () => {
   const tree = new TaffyTree();
   const textStyle = new Style();
   const textNode = tree.newLeafWithContext(textStyle, {
@@ -412,7 +430,7 @@ test("tree example 33", async () => {
   tree.free();
 });
 
-test("tree example 34", async () => {
+test("tree example 35", async () => {
   const tree = new TaffyTree();
   const rootId = tree.newLeaf(new Style());
 
@@ -426,13 +444,13 @@ test("tree example 34", async () => {
   tree.computeLayout(rootId, { width: "min-content", height: "min-content" });
 });
 
-test("tree example 35", async () => {
+test("tree example 36", async () => {
   const tree = new TaffyTree();
   const rootId = tree.newLeaf(new Style());
   tree.computeLayout(rootId, { width: 800, height: 600 });
 });
 
-test("tree example 36", async () => {
+test("tree example 37", async () => {
   const tree = new TaffyTree();
   const rootId = tree.newLeaf(new Style());
   const output = tree.printTree(rootId);

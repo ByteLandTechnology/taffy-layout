@@ -62,6 +62,7 @@
 | <a id="style_columngap"></a> `style_columnGap`                                             | `readonly` | (`a`) => `any`                                           |
 | <a id="style_direction"></a> `style_direction`                                             | `readonly` | (`a`) => `number`                                        |
 | <a id="style_display"></a> `style_display`                                                 | `readonly` | (`a`) => `number`                                        |
+| <a id="style_fittolerance"></a> `style_fitTolerance`                                       | `readonly` | (`a`) => `any`                                           |
 | <a id="style_flexbasis"></a> `style_flexBasis`                                             | `readonly` | (`a`) => `any`                                           |
 | <a id="style_flexdirection"></a> `style_flexDirection`                                     | `readonly` | (`a`) => `number`                                        |
 | <a id="style_flexgrow"></a> `style_flexGrow`                                               | `readonly` | (`a`) => `number`                                        |
@@ -76,6 +77,7 @@
 | <a id="style_gridcolumn"></a> `style_gridColumn`                                           | `readonly` | (`a`) => `any`                                           |
 | <a id="style_gridcolumnend"></a> `style_gridColumnEnd`                                     | `readonly` | (`a`) => `any`                                           |
 | <a id="style_gridcolumnstart"></a> `style_gridColumnStart`                                 | `readonly` | (`a`) => `any`                                           |
+| <a id="style_gridlanesdirection"></a> `style_gridLanesDirection`                           | `readonly` | (`a`) => `number`                                        |
 | <a id="style_gridrow"></a> `style_gridRow`                                                 | `readonly` | (`a`) => `any`                                           |
 | <a id="style_gridrowend"></a> `style_gridRowEnd`                                           | `readonly` | (`a`) => `any`                                           |
 | <a id="style_gridrowstart"></a> `style_gridRowStart`                                       | `readonly` | (`a`) => `any`                                           |
@@ -134,6 +136,7 @@
 | <a id="style_set_columngap"></a> `style_set_columnGap`                                     | `readonly` | (`a`, `b`) => `void`                                     |
 | <a id="style_set_direction"></a> `style_set_direction`                                     | `readonly` | (`a`, `b`) => `void`                                     |
 | <a id="style_set_display"></a> `style_set_display`                                         | `readonly` | (`a`, `b`) => `void`                                     |
+| <a id="style_set_fittolerance"></a> `style_set_fitTolerance`                               | `readonly` | (`a`, `b`) => `void`                                     |
 | <a id="style_set_flexbasis"></a> `style_set_flexBasis`                                     | `readonly` | (`a`, `b`) => `void`                                     |
 | <a id="style_set_flexdirection"></a> `style_set_flexDirection`                             | `readonly` | (`a`, `b`) => `void`                                     |
 | <a id="style_set_flexgrow"></a> `style_set_flexGrow`                                       | `readonly` | (`a`, `b`) => `void`                                     |
@@ -147,6 +150,7 @@
 | <a id="style_set_gridcolumn"></a> `style_set_gridColumn`                                   | `readonly` | (`a`, `b`) => `void`                                     |
 | <a id="style_set_gridcolumnend"></a> `style_set_gridColumnEnd`                             | `readonly` | (`a`, `b`) => `void`                                     |
 | <a id="style_set_gridcolumnstart"></a> `style_set_gridColumnStart`                         | `readonly` | (`a`, `b`) => `void`                                     |
+| <a id="style_set_gridlanesdirection"></a> `style_set_gridLanesDirection`                   | `readonly` | (`a`, `b`) => `void`                                     |
 | <a id="style_set_gridrow"></a> `style_set_gridRow`                                         | `readonly` | (`a`, `b`) => `void`                                     |
 | <a id="style_set_gridrowend"></a> `style_set_gridRowEnd`                                   | `readonly` | (`a`, `b`) => `void`                                     |
 | <a id="style_set_gridrowstart"></a> `style_set_gridRowStart`                               | `readonly` | (`a`, `b`) => `void`                                     |
@@ -203,6 +207,7 @@
 | <a id="taffytree_clear"></a> `taffytree_clear`                                             | `readonly` | (`a`) => `void`                                          |
 | <a id="taffytree_computelayout"></a> `taffytree_computeLayout`                             | `readonly` | (`a`, `b`, `c`) => \[`number`, `number`\]                |
 | <a id="taffytree_computelayoutwithmeasure"></a> `taffytree_computeLayoutWithMeasure`       | `readonly` | (`a`, `b`, `c`, `d`) => \[`number`, `number`\]           |
+| <a id="taffytree_detailedgridlanesinfo"></a> `taffytree_detailedGridLanesInfo`             | `readonly` | (`a`, `b`) => `any`                                      |
 | <a id="taffytree_detailedlayoutinfo"></a> `taffytree_detailedLayoutInfo`                   | `readonly` | (`a`, `b`) => \[`number`, `number`, `number`\]           |
 | <a id="taffytree_dirty"></a> `taffytree_dirty`                                             | `readonly` | (`a`, `b`) => \[`number`, `number`, `number`\]           |
 | <a id="taffytree_disablerounding"></a> `taffytree_disableRounding`                         | `readonly` | (`a`) => `void`                                          |

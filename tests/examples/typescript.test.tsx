@@ -16,6 +16,7 @@ import init, {
   FlexWrap,
   BoxSizing,
   GridAutoFlow,
+  GridLanesDirection,
   Overflow,
   AlignSelf,
   TextAlign,
@@ -30,6 +31,9 @@ import init, {
   DetailedGridInfo,
   DetailedGridTracksInfo,
   DetailedGridItemsInfo,
+  DetailedGridLanesInfo,
+  DetailedGridLanesItemInfo,
+  FitTolerance,
   TrackSizingFunction,
   MinTrackSizingFunction,
   MaxTrackSizingFunction,
@@ -176,6 +180,13 @@ test("typescript example 5", async () => {
 });
 
 test("typescript example 6", async () => {
+  const style = new Style({
+    display: Display.GridLanes,
+    fitTolerance: "infinite",
+  });
+});
+
+test("typescript example 7", async () => {
   const style = new Style();
 
   // Auto margins for horizontal centering
@@ -189,7 +200,7 @@ test("typescript example 6", async () => {
   style.margin = centerMargin;
 });
 
-test("typescript example 7", async () => {
+test("typescript example 8", async () => {
   const style = new Style();
 
   const overflow: Point<(typeof Overflow)[keyof typeof Overflow]> = {
@@ -200,7 +211,7 @@ test("typescript example 7", async () => {
   style.overflow = overflow;
 });
 
-test("typescript example 8", async () => {
+test("typescript example 9", async () => {
   const style = new Style();
 
   // Typed padding
@@ -223,7 +234,7 @@ test("typescript example 8", async () => {
   style.margin = margin;
 });
 
-test("typescript example 9", async () => {
+test("typescript example 10", async () => {
   const tree = new TaffyTree();
   const style = new Style();
   style.display = Display.Grid;
@@ -239,7 +250,7 @@ test("typescript example 9", async () => {
   }
 });
 
-test("typescript example 10", async () => {
+test("typescript example 11", async () => {
   // Line index (CSS: grid-row-start: 2)
   const lineIndex: GridPlacement = 2;
 
@@ -256,7 +267,7 @@ test("typescript example 10", async () => {
   const namedSpan: GridPlacement = { span: 2, ident: "header" };
 });
 
-test("typescript example 11", async () => {
+test("typescript example 12", async () => {
   const style = new Style();
   style.display = Display.Grid;
 
@@ -270,7 +281,7 @@ test("typescript example 11", async () => {
   style.gridRow = { start: "auto", end: "auto" };
 });
 
-test("typescript example 12", async () => {
+test("typescript example 13", async () => {
   const style = new Style();
   // Top-level properties
   style.get("display", "flexGrow");
@@ -282,7 +293,7 @@ test("typescript example 12", async () => {
   style.get("size", "margin");
 });
 
-test("typescript example 13", async () => {
+test("typescript example 14", async () => {
   const tree = new TaffyTree();
   const root = tree.newLeaf(new Style());
   tree.computeLayout(root, { width: 100, height: 100 });
@@ -299,7 +310,7 @@ test("typescript example 13", async () => {
   tree.free();
 });
 
-test("typescript example 14", async () => {
+test("typescript example 15", async () => {
   const style = new Style();
   style.display = Display.Flex;
 
@@ -323,7 +334,7 @@ test("typescript example 14", async () => {
   // values: [Display | undefined, Dimension | undefined, number | undefined, number | undefined]
 });
 
-test("typescript example 15", async () => {
+test("typescript example 16", async () => {
   const style = new Style();
   style.set({
     display: Display.Flex,
@@ -333,7 +344,7 @@ test("typescript example 15", async () => {
   });
 });
 
-test("typescript example 16", async () => {
+test("typescript example 17", async () => {
   const tree = new TaffyTree();
   const root = tree.newLeaf(new Style());
   tree.computeLayout(root, { width: 100, height: 100 });

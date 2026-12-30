@@ -2,23 +2,24 @@
 
 ## Enumerations
 
-| Enumeration                                      | Description                                                              |
-| ------------------------------------------------ | ------------------------------------------------------------------------ |
-| [AlignContent](enumerations/AlignContent.md)     | Multi-line content alignment enumeration                                 |
-| [AlignItems](enumerations/AlignItems.md)         | Cross-axis alignment enumeration for all children                        |
-| [AlignSelf](enumerations/AlignSelf.md)           | Cross-axis alignment enumeration for a single element                    |
-| [BoxSizing](enumerations/BoxSizing.md)           | Box sizing enumeration                                                   |
-| [Clear](enumerations/Clear.md)                   | Controls which preceding floats a box must clear in block layout.        |
-| [Direction](enumerations/Direction.md)           | Writing direction used for logical layout and bidirectional positioning. |
-| [Display](enumerations/Display.md)               | Display mode enumeration                                                 |
-| [FlexDirection](enumerations/FlexDirection.md)   | Flex direction enumeration                                               |
-| [FlexWrap](enumerations/FlexWrap.md)             | Flex wrap mode enumeration                                               |
-| [Float](enumerations/Float.md)                   | Controls whether a box floats to the left or right in block layout.      |
-| [GridAutoFlow](enumerations/GridAutoFlow.md)     | Grid auto flow enumeration                                               |
-| [JustifyContent](enumerations/JustifyContent.md) | Main axis alignment enumeration                                          |
-| [Overflow](enumerations/Overflow.md)             | Overflow handling enumeration                                            |
-| [Position](enumerations/Position.md)             | Position mode enumeration                                                |
-| [TextAlign](enumerations/TextAlign.md)           | Text alignment enumeration (for block layout)                            |
+| Enumeration                                              | Description                                                              |
+| -------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [AlignContent](enumerations/AlignContent.md)             | Multi-line content alignment enumeration                                 |
+| [AlignItems](enumerations/AlignItems.md)                 | Cross-axis alignment enumeration for all children                        |
+| [AlignSelf](enumerations/AlignSelf.md)                   | Cross-axis alignment enumeration for a single element                    |
+| [BoxSizing](enumerations/BoxSizing.md)                   | Box sizing enumeration                                                   |
+| [Clear](enumerations/Clear.md)                           | Controls which preceding floats a box must clear in block layout.        |
+| [Direction](enumerations/Direction.md)                   | Writing direction used for logical layout and bidirectional positioning. |
+| [Display](enumerations/Display.md)                       | Display mode enumeration                                                 |
+| [FlexDirection](enumerations/FlexDirection.md)           | Flex direction enumeration                                               |
+| [FlexWrap](enumerations/FlexWrap.md)                     | Flex wrap mode enumeration                                               |
+| [Float](enumerations/Float.md)                           | Controls whether a box floats to the left or right in block layout.      |
+| [GridAutoFlow](enumerations/GridAutoFlow.md)             | Grid auto flow enumeration                                               |
+| [GridLanesDirection](enumerations/GridLanesDirection.md) | Grid lanes direction enumeration                                         |
+| [JustifyContent](enumerations/JustifyContent.md)         | Main axis alignment enumeration                                          |
+| [Overflow](enumerations/Overflow.md)                     | Overflow handling enumeration                                            |
+| [Position](enumerations/Position.md)                     | Position mode enumeration                                                |
+| [TextAlign](enumerations/TextAlign.md)                   | Text alignment enumeration (for block layout)                            |
 
 ## Classes
 
@@ -42,9 +43,12 @@
 | [AvailableSpace](type-aliases/AvailableSpace.md)                       | Available space constraint for layout computation.                                        |
 | [DetailedGridInfo](type-aliases/DetailedGridInfo.md)                   | Detailed information about a grid layout.                                                 |
 | [DetailedGridItemsInfo](type-aliases/DetailedGridItemsInfo.md)         | Information about a grid item's placement.                                                |
+| [DetailedGridLanesInfo](type-aliases/DetailedGridLanesInfo.md)         | Detailed information about a grid lanes layout.                                           |
+| [DetailedGridLanesItemInfo](type-aliases/DetailedGridLanesItemInfo.md) | Lane placement of a grid lanes item along the axis that has tracks.                       |
 | [DetailedGridTracksInfo](type-aliases/DetailedGridTracksInfo.md)       | Information about grid tracks (rows or columns).                                          |
 | [DetailedLayoutInfo](type-aliases/DetailedLayoutInfo.md)               | Detailed layout information (for grid layouts).                                           |
 | [Dimension](type-aliases/Dimension.md)                                 | Dimension type supporting length, percentage, or auto values.                             |
+| [FitTolerance](type-aliases/FitTolerance.md)                           | Tie threshold for grid lanes auto-placement.                                              |
 | [GridPlacement](type-aliases/GridPlacement.md)                         | Grid placement type for positioning grid items.                                           |
 | [GridTemplateArea](type-aliases/GridTemplateArea.md)                   | Named grid area definition.                                                               |
 | [GridTemplateComponent](type-aliases/GridTemplateComponent.md)         | Grid track sizing definition.                                                             |

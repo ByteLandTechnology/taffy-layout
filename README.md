@@ -10,7 +10,7 @@ High-performance WebAssembly bindings for the [Taffy](https://github.com/DioxusL
 ## ✨ Features
 
 - **🚀 High Performance**: WebAssembly-powered layout calculations
-- **📦 CSS Layout Algorithms**: Flexbox, Grid, and Block layout with float support
+- **📦 CSS Layout Algorithms**: Flexbox, Grid, Grid Lanes (masonry), and Block layout with float support
 - **↔️ Direction and Alignment**: LTR/RTL layout, safe alignment, and self-relative alignment
 - **🔧 Custom Measurement**: Support for custom text/content measurement callbacks
 - **📝 TypeScript Ready**: Complete type definitions included

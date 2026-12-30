@@ -106,13 +106,19 @@ use crate::style::{GridTemplateAreaCounts, JsStyle};
 use crate::types::{AvailableSizeDto, JsAvailableSizeArg, JsBigIntArray, JsMeasureFunctionArg};
 #[cfg(feature = "detailed_layout_info")]
 use crate::{
-    DetailedGridInfoDto, DetailedGridItemsInfoDto, DetailedGridTracksInfoDto, JsDetailedLayoutInfo,
+    DetailedGridInfoDto, DetailedGridItemsInfoDto, DetailedGridLanesInfoDto,
+    DetailedGridLanesItemInfoDto, DetailedGridTracksInfoDto, JsDetailedGridLanesInfo,
+    JsDetailedLayoutInfo,
 };
 
+#[cfg(feature = "detailed_layout_info")]
+use crate::utils::serialize;
 use js_sys::{Array, BigInt};
 use std::collections::HashMap;
 use taffy::TaffyError as NativeTaffyError;
 use taffy::TaffyTree;
+#[cfg(feature = "detailed_layout_info")]
+use taffy::geometry::AbsoluteAxis;
 use taffy::prelude::*;
 use taffy::style::{self as TaffyStyle};
 #[cfg(feature = "detailed_layout_info")]
@@ -975,7 +981,8 @@ impl JsTaffyTree {
     /// or `null` if no grid details have been stored. A childless grid uses leaf
     /// layout and does not produce grid details. Previously stored details can
     /// remain after changing display mode or removing children, so read this
-    /// after computing a current grid container with children.
+    /// after computing a current grid container with children. Grid lanes containers
+    /// return `null`; use `detailedGridLanesInfo()` for them.
     ///
     /// @remarks The node ID must identify a live node in this tree.
     #[cfg(feature = "detailed_layout_info")]
@@ -1001,8 +1008,62 @@ impl JsTaffyTree {
                     .unwrap_or(JsValue::NULL)
                     .unchecked_into())
             }
-            DetailedLayoutInfo::None => Ok(JsValue::NULL.unchecked_into()),
+            DetailedLayoutInfo::GridLanes(_) | DetailedLayoutInfo::None => {
+                Ok(JsValue::NULL.unchecked_into())
+            }
         }
+    }
+
+    /// Gets detailed layout information for grid lanes layouts
+    ///
+    /// @note
+    /// This method is only available when the `detailed_layout_info`
+    /// feature is enabled.
+    ///
+    /// @param node - The node ID
+    ///
+    /// @returns - An object containing the axis that has tracks, the last stored tracks,
+    /// and the lane placement of each in-flow item, or `null` if the last stored details
+    /// are not for a grid lanes layout. As with `detailedLayoutInfo()`, stored details can
+    /// remain after changing display mode or removing children.
+    ///
+    /// @remarks The node ID must identify a live node in this tree.
+    ///
+    /// @example
+    /// ```typescript
+    /// const tree = new TaffyTree();
+    /// const item = tree.newLeaf(new Style({ height: 40 }));
+    /// const lanes = tree.newWithChildren(
+    ///   new Style({ display: Display.GridLanes, gridTemplateColumns: [{ min: 50, max: 50 }] }),
+    ///   [item],
+    /// );
+    /// tree.computeLayout(lanes, { width: 100, height: 100 });
+    /// console.log(tree.detailedGridLanesInfo(lanes)?.tracks.sizes);  // [50]
+    /// ```
+    #[cfg(feature = "detailed_layout_info")]
+    #[wasm_bindgen(js_name = detailedGridLanesInfo)]
+    pub fn detailed_grid_lanes_info(&self, node: u64) -> JsDetailedGridLanesInfo {
+        let DetailedLayoutInfo::GridLanes(info) =
+            self.tree.detailed_layout_info(NodeId::from(node))
+        else {
+            return JsValue::NULL.unchecked_into();
+        };
+        let dto = DetailedGridLanesInfoDto {
+            grid_axis: match info.grid_axis {
+                AbsoluteAxis::Horizontal => "horizontal",
+                AbsoluteAxis::Vertical => "vertical",
+            },
+            tracks: grid_tracks_info_dto(&info.tracks),
+            items: info
+                .items
+                .iter()
+                .map(|item| DetailedGridLanesItemInfoDto {
+                    start: item.start,
+                    end: item.end,
+                })
+                .collect(),
+        };
+        serialize(&dto).unchecked_into()
     }
 
     // =========================================================================

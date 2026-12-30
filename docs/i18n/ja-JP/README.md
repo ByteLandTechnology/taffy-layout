@@ -10,7 +10,7 @@ WebAssembly で高速に動作する [Taffy](https://github.com/DioxusLabs/taffy
 ## 特徴
 
 - **🚀 高性能**：WebAssembly によるレイアウト計算
-- **📦 レイアウトアルゴリズム**：Flexbox、CSS Grid、Block、FlowRoot に対応
+- **📦 レイアウトアルゴリズム**：Flexbox、CSS Grid、Grid Lanes（masonry）、Block、FlowRoot に対応
 - **🔧 カスタム計測**：テキスト/コンテンツ計測用コールバックに対応
 - **📝 TypeScript 対応**：型定義を同梱
 - **🌳 ツリー型 API**：複雑な階層構造にも効率的

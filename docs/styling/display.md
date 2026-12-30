@@ -11,13 +11,14 @@ The `display` property determines the inner layout algorithm used for a node's c
 
 ## Values
 
-| Value          | Description                                                                   |
-| :------------- | :---------------------------------------------------------------------------- |
-| **`Flex`**     | Use the **Flexbox** algorithm. Children are laid out in rows or columns.      |
-| **`Grid`**     | Use the **CSS Grid** algorithm. Children are laid out in a 2D grid.           |
-| **`Block`**    | Use **Block** layout, including vertical flow, margin collapsing, and floats. |
-| **`FlowRoot`** | Use Block layout and establish an independent block formatting context.       |
-| **`None`**     | The node is removed from the layout. It takes up zero space and is skipped.   |
+| Value           | Description                                                                   |
+| :-------------- | :---------------------------------------------------------------------------- |
+| **`Flex`**      | Use the **Flexbox** algorithm. Children are laid out in rows or columns.      |
+| **`Grid`**      | Use the **CSS Grid** algorithm. Children are laid out in a 2D grid.           |
+| **`GridLanes`** | Use **Grid Lanes** (masonry) layout. See [Grid Lanes](./grid-lanes.md).       |
+| **`Block`**     | Use **Block** layout, including vertical flow, margin collapsing, and floats. |
+| **`FlowRoot`**  | Use Block layout and establish an independent block formatting context.       |
+| **`None`**      | The node is removed from the layout. It takes up zero space and is skipped.   |
 
 ## Writing Direction
 

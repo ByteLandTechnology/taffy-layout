@@ -9,7 +9,7 @@ The **`Style`** object defines the layout rules for a single node. It contains p
 
 ## Key Responsibilities
 
-- **Layout Mode and Positioning**: `display` chooses Flexbox, Grid, Block, or FlowRoot; `position` independently selects `Static` (default), `Relative`, `Absolute`, `Fixed`, or `Sticky`. See [Position](../styling/position.md) for containing blocks and sticky offsets.
+- **Layout Mode and Positioning**: `display` chooses Flexbox, Grid, Grid Lanes, Block, or FlowRoot; `position` independently selects `Static` (default), `Relative`, `Absolute`, `Fixed`, or `Sticky`. See [Position](../styling/position.md) for containing blocks and sticky offsets.
 - **Dimensions**: Defines width, height, aspect ratio, and min/max constraints.
 - **Spacing**: Controls margins, paddings, borders, and gaps.
 - **Alignment**: Specifies how children are aligned along the main and cross axes.
